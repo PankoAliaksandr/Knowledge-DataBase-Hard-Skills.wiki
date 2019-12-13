@@ -23,15 +23,15 @@ FROM (SELECT *
 ```
 
 # Improved version
-`sql
+```sql
 WITH adjTs1 AS
 (
 SELECT *
 FROM calc.tvfBloombergAdjustedTimeseries ('DTE GY Equity',
-										  'px_last',
-										  '2018-05-17',
-										  '2019-05-18',
-										  0)
+					  'px_last',
+					  '2018-05-17',
+					  '2019-05-18',
+					  0)
 ),
 joinedAdjTs AS
 (
@@ -49,4 +49,4 @@ SELECT joinedAdjTs.Datie,
 	   [Return] = [returnsTs] / [returnsTsLag1]
 	   -- same as: returnsTs / returnsTsLag1 as 'Return'
 FROM joinedAdjTs
-`
+```
