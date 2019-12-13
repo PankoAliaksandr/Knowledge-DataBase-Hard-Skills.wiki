@@ -26,7 +26,10 @@ FROM (SELECT *
 ```sql
 WITH adjTs1 AS
 (
-SELECT *
+SELECT Datie,
+       DaysSinceMinDate,
+       RowNumber,
+       varAdjusted
 FROM calc.tvfBloombergAdjustedTimeseries ('DTE GY Equity',
 					  'px_last',
 					  '2018-05-17',
@@ -35,18 +38,18 @@ FROM calc.tvfBloombergAdjustedTimeseries ('DTE GY Equity',
 ),
 joinedAdjTs AS
 (
-SELECT ts1.Datie,
-	   ts1.DaysSinceMinDate,
-	   ts1.RowNumber,
-	   ts1.varAdjusted AS returnsTs,
-	   ts2.varAdjusted AS returnsTsLag1
+SELECT  ts1.Datie,
+        ts1.DaysSinceMinDate,
+	ts1.RowNumber,
+	ts1.varAdjusted AS returnsTs,
+	ts2.varAdjusted AS returnsTsLag1
 FROM adjTs1 AS  ts1 INNER JOIN adjTs1 AS ts2 
 ON ts1.RowNumber = ts2.RowNumber + 1
 )
-SELECT joinedAdjTs.Datie,
-	   joinedAdjTs.RowNumber,
-	   joinedAdjTs.DaysSinceMinDate,
-	   [Return] = [returnsTs] / [returnsTsLag1]
-	   -- same as: returnsTs / returnsTsLag1 as 'Return'
+SELECT  joinedAdjTs.Datie,
+	joinedAdjTs.RowNumber,
+	joinedAdjTs.DaysSinceMinDate,
+	[Return] = [returnsTs] / [returnsTsLag1]
+	-- same as: returnsTs / returnsTsLag1 as 'Return'
 FROM joinedAdjTs
 ```
