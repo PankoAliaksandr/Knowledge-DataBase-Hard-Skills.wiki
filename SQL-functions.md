@@ -100,10 +100,12 @@ GO
 -- =============================================
 -- Author:  Panko Aliaksandr (paa)
 -- Create date: 13.12.2019
--- Description: the output is a table, which contains the Relative (stock - benchmark) Returns (normal or log-returns) for a cash-adjusted timeseries. 
+-- Description: the output is a table, which contains the Relative (stock - benchmark)
+--     Returns (normal or log-returns) for a cash-adjusted timeseries. 
 -- 
 --  @ts_type: the ticker name like 'DTE GY Equity'
---  @indicatorid: the mnemonic, usually 'px_last'. The function calc.tvfBloombergAdjustedTimeseries uses this mnemonic to adjust the prices
+--  @indicatorid: the mnemonic, usually 'px_last'. The function calc.tvfBloombergAdjustedTimeseries
+--                uses this mnemonic to adjust the prices
 --  @minDate: the first date we calculate the timeseries for (this date will not be returned)
 --  @maxDate: the last date to be returned (this date will not be returned)
 --  @useLogReturns: specifies which type of returns should be used (normal or log-returns)
@@ -133,10 +135,10 @@ SELECT Datie,
 	   RowNumber,
 	   varAdjusted
 FROM calc.tvfBloombergAdjustedTimeseries (@ts_type,
-										  @indicatorId,
-										  @minDate,
-										  @maxDate,
-										  0)
+					@indicatorId,
+					@minDate,
+					@maxDate,
+					0)
 ),
 indexAdjValue AS
 (
@@ -145,10 +147,10 @@ SELECT Datie,
 	   RowNumber,
 	   varAdjusted
 FROM calc.tvfBloombergAdjustedTimeseries (@relativeTo,
-										  @indicatorId,
-										  @minDate,
-										  @maxDate,
-										  0)
+					  @indicatorId,
+					  @minDate,
+					  @maxDate,
+					  0)
 ),
 joinedAdjPrice AS
 (
