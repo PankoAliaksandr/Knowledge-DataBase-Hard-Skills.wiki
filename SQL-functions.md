@@ -1,9 +1,9 @@
 # Sources
-[Functions lead to poor performance](https://www.sqlservercentral.com/forums/topic/difference-between-udf-and-view)
+1. [Functions lead to poor performance](https://www.sqlservercentral.com/forums/topic/difference-between-udf-and-view)
 
-[link 2](https://www.dotnettricks.com/learn/sqlserver/difference-between-stored-procedure-and-function-in-sql-server)
+2. [Stored Procedure VS Function in SQL Server](https://www.dotnettricks.com/learn/sqlserver/difference-between-stored-procedure-and-function-in-sql-server)
 
-[best practice in store procedures](https://www.c-sharpcorner.com/UploadFile/skumaar_mca/good-practices-to-write-the-stored-procedures-in-sql-server/)
+3. [Best practice in store procedures](https://www.c-sharpcorner.com/UploadFile/skumaar_mca/good-practices-to-write-the-stored-procedures-in-sql-server/)
 
 # Article 1:
 Both stored procedures and functions are database objects which contain a set of SQL statements to complete a task. In many ways, both are different from each other. In this article, we’re going to discuss the differences between stored procedures and functions.
