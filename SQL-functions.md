@@ -52,14 +52,14 @@ In this article, you learn the difference between Stored Procedure and Function.
 * Do not use the select all columns (SELECT *) option; use only specific columns to query the result.
 * Try to avoid the cursor in the stored procedure. It will consume more memories. It will degrade the performance of the stored procedure. Try to use the table variable and WHILE loop statement to iterate the query result set.
 * Set the default value to the parameter and always set the size of the variable to be equivalent to or more than the table field column length. For example Name (10) in the table, but if you give Name(25) in the procedure then you will get the run time error time "string truncated  error".
-* Use the _Try catch _statement properly in the stored procedure to handle the errors in the runtime.
+* Use the _Try catch_ statement properly in the stored procedure to handle the errors in the runtime.
 * Move the complex query into _views_.
 * If you want to return the single column result then prefer to use the _output statement_ to return the result to the calling program rather than table result.
 * Avoid the _sub-queries_ and use the **INNER JOIN**. Try to avoid the filtering condition in the where clause and it can be written in the joining time itself. When joins the table itself it will be filtered and it will filter again from the joined result table.
-* Use the** SELECT TOP 1** in the exists condition checking.
+* Use the **SELECT TOP 1** in the exists condition checking.
 * Do not do like this: **SELECT @name=name FROM employees WHERE name like '%rob%'**. This will give the run time error when returns more than one result. Use instead **SELECT TOP 1 @name=name FROM employees WHERE name like '%rob%'**. It is always recommended to use the TOP 1 in that case. The result may differ from what is  expected.
 * Avoid the nested _IF _statements and ** use the CASE** statement. It will execute the matching part immediately.
-* Dynamic Queries - Try to minimize the usage of dynamic queries. If you are using a dynamic query like:** SELECT * FROM mydb.dbo.emp where empid = @eid** then there is no problem. You can supply a value for the @eid parameter and there is no recompilation of the execution plan in the database cache.
+* Dynamic Queries - Try to minimize the usage of dynamic queries. If you are using a dynamic query like: **SELECT * FROM mydb.dbo.emp where empid = @eid** then there is no problem. You can supply a value for the @eid parameter and there is no recompilation of the execution plan in the database cache.
 * Use the **ORDER BY** and **DISTINCT**, **TOP** only when requires. The SQL Server engine will get the result first and it will do again the query execution for these operations.
 * It is recommended to use a **Table variable** when the result set is small. It is always in the memory and when the limit exceeds it will be created as a table in the temp. But the temp table will be created on the temp database and that makes it slower.
 * Use the **proper indexing** to the columns in the table. Do not create an index on the columns that are not used anywhere in the where clause. It will require an extra roundtrip to query the result.
