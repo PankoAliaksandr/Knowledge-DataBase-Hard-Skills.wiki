@@ -57,3 +57,6 @@ FROM joinedAdjTs
 1. Don't use *, instead use only required field names
 2. Use **WITH** alis_name **AS** (select statement) - this significantly improves readability
 3. Pay attention to this construction **[Return] = [returnsTs] / [returnsTsLag1]**. It allows to use names which are keywords in sql as well as spaces in names. Moreover, this construction is even more intuitive than  **returnsTs / returnsTsLag1 as 'Return'**
+
+**Note:** This can be also used in user-defined functions
+
