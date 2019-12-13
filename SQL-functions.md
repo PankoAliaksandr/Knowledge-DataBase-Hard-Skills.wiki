@@ -72,3 +72,52 @@ In this article, you learn the difference between Stored Procedure and Function.
 * The permission can be set to the stored procedure.
 * The stored procedure can be changed the logics without redeploying the application in circumstances.
 * The application developers can work in the front end and the SQL developers they can write the SQL Server. 
+
+
+
+# Examples
+`
+USE [Aktienmodell]
+GO
+/****** Object:  UserDefinedFunction [calc].[tvfBloombergReturnsTimeseries]    Script Date: 13.12.2019 08:42:52 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+-- =============================================
+-- Author:  sfb
+-- Create date: 07.12.2019
+-- Description: returns the Returns for a cash-adjusted timeseries, usually a mnemonic like px_last. uses calc.tvfBloombergAdjustedTimeseries
+--
+--  @ts_type: the ticker like DTE GY Equity
+--  @indicatorid: the mnemonic
+--  @minDate: the first date we calculate the timeseries for (this date will not be returned)
+--  @maxDate: the last date to be returned
+-- =============================================
+ALTER FUNCTION [calc].[tvfBloombergReturnsTimeseries] (
+   @ts_type        AS NVARCHAR (200) = 'DTE GY Equity',
+   @indicatorId    AS NVARCHAR (80) = NULL,
+   @minDate        AS DATE = NULL --'2018-05-17'                    --'2018-05-18',
+                                 ,
+   @maxDate        AS DATE = NULL)
+   RETURNS TABLE
+AS
+RETURN (SELECT r.Datie,
+               r.RowNumber,
+               r.DaysSinceMinDate,
+               [Return] = r.[varAdjusted] / p.[varAdjusted]
+          FROM (SELECT *
+                  FROM calc.tvfBloombergAdjustedTimeseries (@ts_type,
+                                                            @indicatorId,
+                                                            @minDate,
+                                                            @maxDate,
+                                                            0)) r
+               INNER JOIN (SELECT *
+                             FROM calc.tvfBloombergAdjustedTimeseries (
+                                     @ts_type,
+                                     @indicatorId,
+                                     @minDate,
+                                     @maxDate,
+                                     0)) p
+                  ON r.rownumber = p.rownumber + 1)
+`
