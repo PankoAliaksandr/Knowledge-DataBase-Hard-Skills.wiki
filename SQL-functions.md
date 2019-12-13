@@ -1,5 +1,5 @@
 # Sources
-[link 1](https://www.sqlservercentral.com/forums/topic/difference-between-udf-and-view)
+[Functions lead to poor performance](https://www.sqlservercentral.com/forums/topic/difference-between-udf-and-view)
 [link 2](https://www.dotnettricks.com/learn/sqlserver/difference-between-stored-procedure-and-function-in-sql-server)
 [best practice in store procedures](https://www.c-sharpcorner.com/UploadFile/skumaar_mca/good-practices-to-write-the-stored-procedures-in-sql-server/)
 
