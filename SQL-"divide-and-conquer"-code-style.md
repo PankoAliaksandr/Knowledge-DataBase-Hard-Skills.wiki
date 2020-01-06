@@ -60,3 +60,18 @@ FROM joinedAdjTs
 
 **Note:** This can be also used in user-defined functions
 
+Moreover, **WITH** allows you to splite difficult calculations into smaller parts and later just select from several tables like this:
+WITH stockAdjPrice AS......
+....main part....,
+	[power] AS
+	(
+		-- [power] = 1/number of years in a holding period = 1/allDays/365 = 365/allDays
+		SELECT 365.0 / MAX(DaysSinceMinDate) AS [power] FROM stockReturnsTable
+	),
+	totalReturn AS
+	(
+		--EXP(SUM(LOG())) is the same as prod() = (1 + total_return)
+		SELECT EXP(SUM(LOG(1 + [return]))) AS totalReturn FROM stockReturnsTable
+	)
+SELECT [date], [DaysSinceMinDate], POWER(totalReturn, [power]) - 1
+FROM stockReturnsTable, [power], totalReturn
