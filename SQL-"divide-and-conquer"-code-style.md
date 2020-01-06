@@ -74,6 +74,6 @@ WITH stockAdjPrice AS......
 		--EXP(SUM(LOG())) is the same as prod() = (1 + total_return)
 		SELECT EXP(SUM(LOG(1 + [return]))) AS totalReturn FROM stockReturnsTable
 	)
-SELECT [date], [DaysSinceMinDate], POWER(totalReturn, [power]) - 1
+SELECT ...smth from main part..., POWER(totalReturn, [power]) - 1
 FROM stockReturnsTable, [power], totalReturn
 ```
