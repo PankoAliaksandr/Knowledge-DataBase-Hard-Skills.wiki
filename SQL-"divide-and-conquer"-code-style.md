@@ -61,6 +61,7 @@ FROM joinedAdjTs
 **Note:** This can be also used in user-defined functions
 
 Moreover, **WITH** allows you to splite difficult calculations into smaller parts and later just select from several tables like this:
+```sql
 WITH stockAdjPrice AS......
 ....main part....,
 	[power] AS
@@ -75,3 +76,4 @@ WITH stockAdjPrice AS......
 	)
 SELECT [date], [DaysSinceMinDate], POWER(totalReturn, [power]) - 1
 FROM stockReturnsTable, [power], totalReturn
+```
