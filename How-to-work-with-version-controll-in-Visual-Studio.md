@@ -11,6 +11,8 @@ Now you need to check if any conflicts exist. For this reason you need Team Expl
 
 ![Team Explorer](https://github.com/PankoAliaksandr/Knowledge-DataBase-Hard-Skills/blob/master/TeamExplorer.png)
 
+You need to compare with latest version to make sure there are no conflicts. When everyting is ok, just press check-in!
+
 
 
 
