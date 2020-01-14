@@ -1,0 +1,1 @@
+data.table is enhanced version of data.frame [link to introduction](https://cran.r-project.org/web/packages/data.table/vignettes/datatable-intro.html)
