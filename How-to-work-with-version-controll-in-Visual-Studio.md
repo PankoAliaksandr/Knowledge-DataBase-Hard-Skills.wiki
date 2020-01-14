@@ -5,6 +5,8 @@ Some teams use git, but in VS there is build-in functionality for that purpose.
 
 Before any commit you need to make sure that there are no conflicts. For this reason first of all you need to get the latest version:
 
+![Get latest version](https://github.com/PankoAliaksandr/Knowledge-DataBase-Hard-Skills/blob/master/GetLatestVersion.png)
+
 
 
 
