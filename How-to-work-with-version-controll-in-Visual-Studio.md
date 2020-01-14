@@ -7,6 +7,9 @@ Before any commit you need to make sure that there are no conflicts. For this re
 
 ![Get latest version](https://github.com/PankoAliaksandr/Knowledge-DataBase-Hard-Skills/blob/master/GetLatestVersion.png)
 
+Now you need to check if any conflicts exist. For this reason you need Team Explorer window:
+
+![Team Explorer](https://github.com/PankoAliaksandr/Knowledge-DataBase-Hard-Skills/blob/master/TeamExplorer.png)
 
 
 
