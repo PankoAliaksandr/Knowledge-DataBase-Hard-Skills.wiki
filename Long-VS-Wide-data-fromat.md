@@ -13,5 +13,5 @@
 3. For many applications long format is much better (ex. regression analysis)
 
 # One more example
-https://github.com/PankoAliaksandr/Knowledge-DataBase-Hard-Skills/blob/master/WideVSLong.png
+![Long is Better!](https://github.com/PankoAliaksandr/Knowledge-DataBase-Hard-Skills/blob/master/WideVSLong.png)
 
