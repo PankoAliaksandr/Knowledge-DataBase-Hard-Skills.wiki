@@ -1,0 +1,1 @@
+The wiki contains hard skills notes
