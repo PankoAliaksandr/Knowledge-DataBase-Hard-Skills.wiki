@@ -1,0 +1,1 @@
+![fwer](https://github.com/PankoAliaksandr/Knowledge-DataBase-Hard-Skills/blob/master/Advices.xlsx)
