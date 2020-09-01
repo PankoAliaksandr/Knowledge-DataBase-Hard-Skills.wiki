@@ -1,5 +1,4 @@
-| Table Column              | Why to include
-|
+| Table Column            | Why to include
 | ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | TickerName              | For each ticker find and analyse these questions  
 |                                                                                                             
