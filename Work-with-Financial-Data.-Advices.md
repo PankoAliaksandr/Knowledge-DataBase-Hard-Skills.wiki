@@ -1,5 +1,4 @@
 | TickerName              | For each ticker find and analyse these questions                                                                                                               |
-| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | DateTimeZone            | Different tz lead to problems with merge by date                                                                                                               |
 | ReturnsCurrency         | portfolio and  benchmark must have the same currency, moreover, due to exchange rate wrong currency creates huge error                                         |
 | ReturnsScale(%or value) | returns in % are 100 times higher and give much higher volatility                                                                                              |
