@@ -6,6 +6,8 @@
 * Conterparty credit risk - risk that your conterparty fails to meet the obligations (I have a document)
 * Conterparty credit exposure calculation according to Basel 3 and CRD4 (Capital Requirements Directive (CRD) IV) ( I have a doc)
 * FINMA(Swiss Financial Market Supervisory Authority), PRA(Prudential Regulation Authority, UK), and SEC (The U.S. Securities and Exchange Commission)
+* Here, “backtesting” refers to comparing of the model’s output against realized values.
+* For VaR Basel states the methodology! WHICH??? HOW??
 
 
 
@@ -31,3 +33,15 @@ finacial products, key parameters, interest rate swap key drivers
 F# 
 derivatives: futures, options, swaps
 point out SAP experience
+
+
+# VaR backtesting
+* There is Basel standard
+* Backtesting should be done at least quarterly
+## Algorithm
+1. Assume today is the end of a quarter, so new backtesting is required. There is a model which is currently in use, at this point no need to adjust it, just validate.
+2. Get the most recent twelve months of profit&loss data. This yields approximately 250 daily observations.
+3. For each of those 250 days, compute the 1-day 99% VaR. computed the day before
+4. For each of those 250 days, the backtesting procedure will compare the bank profit&loss with the 1-day 99% VaR computed the day before. Each day for which the loss is greater than the VaR will create
+an “exception”. The assessment of the quality of the VaR model will be based on the
+number of exceptions in the twelve month period under study
