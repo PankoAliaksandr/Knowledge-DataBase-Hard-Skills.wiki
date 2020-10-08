@@ -12,3 +12,22 @@
 1. [PCA](https://github.com/PankoAliaksandr/Project-WQU-ML-PCA_R-Shiny/blob/master/Detailed%20Explanation%20of%20PCA.pdf)
 2. [Logistic Regression](https://github.com/PankoAliaksandr/Quantitative-Risk-Model-Developer-Position/blob/master/Logistic%20Regression.docx)
 3. 
+
+
+PRice the risk,
+market risk  + credit risk model 
+model performance monitoring
+backtesting of models
+credit risk capital model example
+regulatory reprorting 
+every quater
+data driven models
+specific tools takes previous trades rolls backs trades 
+C# tool document, validate, key features, drivers,
+
+equity options drivers
+set up backtesting, onboard test to swiss platform C#,R
+finacial products, key parameters, interest rate swap key drivers
+F# 
+derivatives: futures, options, swaps
+point out SAP experience
