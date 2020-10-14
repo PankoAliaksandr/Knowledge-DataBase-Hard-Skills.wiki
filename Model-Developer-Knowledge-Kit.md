@@ -16,6 +16,7 @@
 3. [VaR and ES](https://github.com/PankoAliaksandr/Knowledge-DataBase-Hard-Skills/blob/master/Var%20and%20ES.pdf)
 4. [Portfolio Variance Proof](https://github.com/PankoAliaksandr/Knowledge-DataBase-Hard-Skills/blob/master/PortfolioVarianceProof.pdf)
 5. [Conditional Multivariate Distribution, Copulas etc](https://github.com/PankoAliaksandr/Quantitative-Risk-Model-Developer-Position/blob/master/Aliaksandr_Panko_Assignment.pdf)
+6. [MLE - maximum likelyhood estimator](https://github.com/PankoAliaksandr/Knowledge-DataBase-Hard-Skills/blob/master/MLE.pdf)
 
 
 PRice the risk,
