@@ -187,3 +187,13 @@ How to find weights of Equity and FI in new partial portfolio (without Manager S
 ## Answer and Proff
 new weights = old weight / sum of old weights of remaining constituents
 
+# Type of Risks
+* **Systematic risk** aka “undiversifiable risk,” “volatility” or “market risk”. Systematic risk refers to risk affecting the entirety of the market or a segment thereof. This type of risk is distinguished from unsystematic risk, which impacts a specific industry or security.
+* **Unsystematic Risk** is diversifiable risk
+* **Systemic risk** is the possibility that an event at the company level could trigger severe instability or collapse an entire industry or economy. Systemic risk was a major contributor to the financial crisis of 2008. Companies considered to be a systemic risk are called "too big to fail." This type of risk especially relevant for banking
+
+# Coefficients
+* **Alpha** is excess returns (Portfolio Return - Benchmark Return)
+* **Beta** coefficient is a measure of the volatility, or systematic risk, of an individual stock in comparison to the unsystematic risk of the entire market. 
+
+
