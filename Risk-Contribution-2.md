@@ -79,3 +79,87 @@ There are 3 laguages involved:
 * nlopr documentation can be found [here](https://nlopt.readthedocs.io/en/latest/NLopt_Introduction/)
 * Formulation: [HowToUse](https://r-forge.r-project.org/scm/viewvc.php/*checkout*/pkg/vignettes/nloptr.pdf?revision=20&root=nloptr)
 * source code in c [here](https://r-forge.r-project.org/scm/viewvc.php/pkg/src/nloptr.c?view=markup&root=nloptr)
+
+
+# Questions to Discuss:
+1. Data and data quality
+2. Optimization objective function
+3. Optimization constraints function
+4. Optimization algorithm
+5. Risk contribution methodology
+6. Covariance matrix estimation (expecially, how to treat BM newcomers)
+7. Validation of the optimal solution and robustness checks
+
+# Data and data quality
+Every day assets adjusted close prices are downloaded from Bloomberg. Using SQL relative and absolute daily returns are calculated. Absolute returns are used to calculate a portfolio total return and total BM return. Relative (to BM) returns are used in covariance matrix, which is used in risk contributions calculations and optimization. It is important to understand that the company is interested only in risk that comes from deviation from a BM. Optimal weights are also represented by deviations from the corresponding weights in a BM.
+
+# Target Function:
+The optimization in the project is done based on risk contribution. There are two possible objective function in such framework:
+   * Optimize portfolio in a way that all assets have equal contribution to the whole portfolio risk. Here optimized function is the sum of pairwise squared difference between individual assets RC
+   * Optimize portfolio in a way that all assets have predefined RC (targets). Then optimized function is the sum of pairwise squared difference between individual assets RC and target RC
+![targets](https://github.com/PankoAliaksandr/Project--APS--Portfolio-Oprimization-with-Risk-Contributions/blob/master/target%20fun.PNG)
+
+However, this formulation is not optimal from computational point of view. There is alternative formulation, which uses Lagrange duality principle.
+![duality](https://github.com/PankoAliaksandr/Project--APS--Portfolio-Oprimization-with-Risk-Contributions/blob/master/duallity.PNG)
+
+Simply speaking, to find a solution for initial minimization problem one can find maximum of Lagrange function. Sometimes it is more convenient. However, in this case it does not help. But what if we can find another optimization problem, solution to which also solves the initial problem? Note that the objective function mentioned above is nothing else but constant risk contribution: ![constriskcontr](https://github.com/PankoAliaksandr/Project--APS--Portfolio-Oprimization-with-Risk-Contributions/blob/master/constant%20risk%20contribution.PNG)
+
+Now let us find new target function and a cosntraint. The start point is just general optimization problem. Solving the problem with Lagrange multiplier, one can get the set of conditions. From these conditions the objective function and the constraint can be derived like described below:
+![deriveTarget](https://github.com/PankoAliaksandr/Project--APS--Portfolio-Oprimization-with-Risk-Contributions/blob/master/targetFunction.PNG)
+* Why sum of log? Because 1/w must be positive and for each w_i
+* Why MRC? Check formula for MRC (should be clear). It is also for each asset.
+* Why constants are set as they are set? Because of our initial target constraint and the fact that a constant does not influence derivatives.
+* Note: for risk contribution refer to Risk Contribution Project on my github
+
+This idea was taken from [this doc](https://github.com/PankoAliaksandr/Project--APS--Portfolio-Oprimization-with-Risk-Contributions/blob/master/AnsatzMoch_https___neo.ubs.com_shared_d1zhkq2fO0_.pdf)
+
+
+## Inequality constraints
+1. Direction constraint: conviction should correspond to weight sign
+2. TE-constraint: Overall portfolio should not exceed specified risk budget
+3. max postive NetInvestment (Leverage): how much we cash can be borrowed additionally
+4. max negative NetInvestemnt (Cash): how much cash can be in a portfolio
+5. limit risk contribution of first (index position's)
+
+## Equality constraints (if Leverage and Cash are not allowed)
+1. sum of all weights must be 0
+
+## Notes:
+* For constraints one must know that inequality constraints are less restrictive and less difficult for numerical algorithm
+
+# Optimization Algorithm
+In the project **SLSQP** sequential quadratic programming (SQP) algorithm for nonlinearly constrained gradient-based optimization (supporting both inequality and equality constraints)is used.
+* Objective function is not linear (log)
+* Constraints are not linear (total portfolio risk constraint) and include both inequalities and equalities.
+The algorithm is applicable for such type of problems
+
+# Risk contribution methodology
+Asset contribution to a portfolio risk obviously depends on it's weight in the portfolio and the correlation structure. It is also possible that contribution to risk is negative, meaning that it is better to hold more of this asset.
+
+Let us start from Marginal Contribution to Risk (MCRT):
+![MRC](https://github.com/PankoAliaksandr/Project-Portfolio-Risk-Contribution/blob/master/MRC.png)
+* Contribution = MCTR * weight. 
+![RC](https://github.com/PankoAliaksandr/Project-Portfolio-Risk-Contribution/blob/master/RC_formula.PNG)
+* Note if you sum the asset contributions it gives the total portfolio standard deviation.
+
+
+# Covariance Matrix Calculation
+* It is quite often that after an IPO a firm comes in BM.
+* This leads to the issue with the covariance matrix estimation. On the one hand it is better to use more time when possible (but still not too much, since the correlation structure is not constant), when on the other hand some time-series are simply short. So the question here is how to approach this issue. There are several options:
+1. omit all rows with NA. This means that **ALL** time-series are shorted, leading to the loss of information.
+2. replace NA with mean value of presenting data. This, however, does not really reflect the movement.
+3. replace NA with bootstraped values. This is also tricky for time-series with structural breaks and trends. 
+4. calculating covariance use long time-series if possible and for short ones use shorted version of others. This option could also be dangerous, since potentially could lead to inconsistent results if the difference in covariance structure comes mostly from omitted observations.
+5. Just exclude short time-series and use default values for optimal weights later on.
+
+* Currently, the Tool has option to exclude some assets from optimization assigning BM weights to companies with too short history.
+
+# Validation of the optimal solution and robustness checks
+To check optimal weights validity several feasibility validations are used:
+1. There is a check to make sure that optimal weights are shifted in the same direction as signal suggests.
+2. There is a check to make sure that total portfolio TE constraint is not violated.
+3. **Currently there is no check that risk contributions are more of less equal**
+4. **Currently there is no check that small deviations in input leads to small deviations in optimal weights** 
+
+These problems can be treated using norm approach. One can calculate euclidean distance between optimal weights each time the input is changed and use some threshold. The same idea can be applied to risk contributions. The distance here is supposed to be zero, but some threshold can be introduced.
+
