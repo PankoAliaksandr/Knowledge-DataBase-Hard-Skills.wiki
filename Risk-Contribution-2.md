@@ -39,3 +39,43 @@ The last step is a trade, which is done via Bloomberg terminal. Bloomberg is use
 On separate pages there are:
 1. Methodology (contains theoretical rationale)
 2. Implementation Details
+
+
+
+
+# Workflow Schemes
+There are 3 laguages involved:
+1. C#
+2. R
+3. SQL
+
+## Big Picture
+![Process](https://github.com/PankoAliaksandr/Project--APS--Portfolio-Oprimization-with-Risk-Contributions/blob/master/Upload_Workload_BigPick190320.png)
+## C# part
+![Upload C#](https://github.com/PankoAliaksandr/Project-Analyst-Portfolio-Synchronizer/blob/master/Upload%20C%23%20230120.png)
+## C# and R connection (RunRCOFromAPS)
+![RCORC#](https://github.com/PankoAliaksandr/Project-Analyst-Portfolio-Synchronizer/blob/master/RunRCOFromAPS_workflow.png)
+## The Optimizer
+![fRCOR](https://github.com/PankoAliaksandr/Project-Analyst-Portfolio-Synchronizer/blob/master/fRunRCO_workflow.png)
+
+
+# Used Technologies:
+1. library(RODBC): odbcDriverConnect, sqlQuery, odbcClose, sqlDrop, sqlSave
+2. nloptr::nloptr
+3. library(xlsx): write.xlsx, read.xlsx
+4. expand.grid
+5. library(ggplot2): ggplot, aes_string, geom_line, geom_point, theme, element_text, labs, geom_bar, position_dodge
+6. library(graphics): plot, abline, legend, barplot, points, text, legend, barplot
+7. readxl::excel_sheets
+8. reshape::cast
+9. dplyr::ntile
+10. library(stats): runif, na.omit
+11. DT::datatable
+12. reshape2::melt
+
+# Details:
+* The optimization is done using **library(nloptr)** 
+* code can be found [here](https://github.com/PankoAliaksandr/R-APS-Package)
+* nlopr documentation can be found [here](https://nlopt.readthedocs.io/en/latest/NLopt_Introduction/)
+* Formulation: [HowToUse](https://r-forge.r-project.org/scm/viewvc.php/*checkout*/pkg/vignettes/nloptr.pdf?revision=20&root=nloptr)
+* source code in c [here](https://r-forge.r-project.org/scm/viewvc.php/pkg/src/nloptr.c?view=markup&root=nloptr)
