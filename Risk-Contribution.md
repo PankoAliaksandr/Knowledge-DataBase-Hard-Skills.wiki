@@ -196,4 +196,7 @@ new weights = old weight / sum of old weights of remaining constituents
 * **Alpha** is excess returns (Portfolio Return - Benchmark Return)
 * **Beta** coefficient is a measure of the volatility, or systematic risk, of an individual stock in comparison to the unsystematic risk of the entire market. 
 
-
+1. For a portfolio calculate **Alpha** = Ret_portf - Ret_BM
+2. Calculate standard deviation of this new time-series. This is the **Tracking Error (TE)**
+3. The **Risk Bugdet (RB)** is defined as a percent (say 5%). This means that it is not allowed to have the TE more than this RB.
+4. It is important to know how much RB is utilized (say 3.5% out of 5%)
