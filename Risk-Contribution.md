@@ -180,3 +180,10 @@ The question: "Which time-series should be used to calculate RC correctly?
 3. Documents in Code folder
 
 
+# The task description
+Assume the weights in firma's portfolio are given: 0.125 to Equity, 0.5 to FI and 0.375 to Manager Selection portfolios.
+How to find weights of Equity and FI in new partial portfolio (without Manager Selection portfolio)
+
+## Answer and Proff
+new weights = old weight / sum of old weights of remaining constituents
+
