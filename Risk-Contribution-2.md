@@ -163,3 +163,53 @@ To check optimal weights validity several feasibility validations are used:
 
 These problems can be treated using norm approach. One can calculate euclidean distance between optimal weights each time the input is changed and use some threshold. The same idea can be applied to risk contributions. The distance here is supposed to be zero, but some threshold can be introduced.
 
+# Functionality
+![1](https://github.com/PankoAliaksandr/Project--APS--Portfolio-Oprimization-with-Risk-Contributions/blob/master/Calculate%20tab.PNG)
+![2](https://github.com/PankoAliaksandr/Project--APS--Portfolio-Oprimization-with-Risk-Contributions/blob/master/Calculate%20tab2.PNG)
+![3](https://github.com/PankoAliaksandr/Project--APS--Portfolio-Oprimization-with-Risk-Contributions/blob/master/Comparison.png)
+![5](https://github.com/PankoAliaksandr/Project--APS--Portfolio-Oprimization-with-Risk-Contributions/blob/master/RC.png)
+![4](https://github.com/PankoAliaksandr/Project--APS--Portfolio-Oprimization-with-Risk-Contributions/blob/master/Details.png)
+
+# Architecture
+
+## UI part
+The key points of the UI are represented below.
+1. UI is done using R-shiny **dashboardPage** from library **shinydashboard**.
+2. dashboardPage has 3 parts: header, sidebar and body
+3. header <- **dashboardHeader**
+4. sidebar <- **dashboardSidebar** which contains **sidebarMenu**. The main task of this element is navigation.
+    * Each element of sidebarMenu (called **menuItem**) can contain one or several elements. In case of several elements it can be collapsed. This technique helps to save space on content pages
+    * Normally menu item contains a link to a content **tab** (separate page)
+    * Menu item can also contain a link to some other location (e.g. documentatin wiki pages)
+    * It is also possible to put actionButton, checkboxInput etc. in sidebarMenu. This technique helps to store all common inputs in one place.
+5. body <- **dashboardBody**. The body manages the structure of main content area. The main task of this area is content storage.
+    * To create the pages **tabItems** are used. Each **tabItem** is bind to a menuItem.
+    * In this projet **fluidRow** architecture is used (elements are aligned in rows)
+    * The row can contain elements or other containers. The space is limited, so there are only 2 options to display many elements: a) several pages b) **tabBox** element.
+    * TabBox element is more convenient in a way that switching between tabs is much faster and it adds the feeling of logical groupping.
+    * Each tabBox contains a **tabPanel**. Some tabPanels contain the only 1 element or the only 1 column. In this case only final output/input element are required.
+    * Some tabPanels assume several-column design. For this purpuse **splitLayout** option is used. This option makes sure that an underlying container like **column** fits perfectly in higher level container (tabPanel).
+    * As was mentioned above, **column** helps to achieve 2-column design.
+6. The lowerest level elements are:
+    * actionButton
+    * checkboxInput
+    * textOutput
+    * selectizeInput (allows to create new variants ans search)
+    * selectInput
+    * plotOutput
+    * dataTableOutput
+7. Additional feature is used: Enable/Disable opportunity. This feature is done using **shinyjs::useShinyjs() function**. Details can be found in my "R" repo wiki.
+
+## Server Part
+In server part the next elements are used:
+1. **reactive** blocks are used to call recalculation in case the input changes. A reactive block call is not synchronized. This means that the block is called only if the output of the block is used somewhere in current output.
+2. **observe** blocks are used for search helps, since reactive block is not called in these cases directly. Observe is just easy to use in this case.
+3. **observeEvent** block to react on events like checkBox click, plot click, Save, Calculate etc. Pressing a button or checking a checkbox rises an event and this block is a handler for the event.
+4. **req** to make sure that the input is not empty. This problem arises when one want to change a value firstly erasing it.
+5. **updateSelectInput**, **updateSelectizeInput** etc. to update available choices or display error message.
+6. **validate + need** to make a validation checks and display an error message.
+7. The process can be described as follows:
+    * When a user runs calculations, R saves R-object (list with the data).
+    * This list contains all the calculation results.
+    * As soon as a portfolio and date is selected **load** function is used to download the corresponding optimization results from to the application. Load function is called everytime a portfolio or a date change.
+    * The downloaded data are used in plots.
