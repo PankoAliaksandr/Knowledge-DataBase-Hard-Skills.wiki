@@ -5,3 +5,4 @@
 5. [Conditional Multivariate Distribution, Copulas etc](https://github.com/PankoAliaksandr/Quantitative-Risk-Model-Developer-Position/blob/master/Aliaksandr_Panko_Assignment.pdf)
 6. [MLE - maximum likelyhood estimator](https://github.com/PankoAliaksandr/Knowledge-DataBase-Hard-Skills/blob/master/MLE.pdf)
 7. [Copula Applicatoin](https://github.com/PankoAliaksandr/Quantitative-Risk-Model-Developer-Position/blob/master/Aliaksandr_Panko_Assignment.pdf)
+8. [Modeling Basics]
