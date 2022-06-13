@@ -3,7 +3,7 @@ Every single normal project contains server part. The server part uses data base
 
 # In R:
 ```R
-FAFunc.GetDB <- function(database = "Aktienmodell") {
+get_data_base <- function(database = "default_db_name") {
   
   ipak("RODBC")
 
