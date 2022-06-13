@@ -9,7 +9,7 @@ FAFunc.GetDB <- function(database = "Aktienmodell") {
 
   odbcDriverConnect(
       connection = paste(
-         "Driver={SQL Server};server=sqltara;database=",
+         "Driver={SQL Server};server=server_name;database=",
          database,
          ";trusted_connection=yes;",
          sep = "",
