@@ -25,12 +25,12 @@ get_data_base <- function(database = "default_db_name") {
 ```C#
    string connetionString;
    SqlConnection cnn;
-   connetionString = @"Data Source=WIN-50GP30FGO75;Initial Catalog=Demodb;User ID=sa;Password=demol23";
+   connetionString = @"Data Source=asdf;Initial Catalog=asd;User ID=asdf;Password=asdf";
    cnn = new SqlConnection(connetionString);
    cnn.Open();
 ```
 
 But overall, it works automatically when you create the first table adapter. VS asks about the connection and you need to provide the connetionString 
 ```C#
-connetionString = @"Data Source=WIN-50GP30FGO75;Initial Catalog=Demodb;User ID=sa;Password=demol23";
+connetionString = @"Data Source=asdf;Initial Catalog=asdf;User ID=asdf;Password=asdf";
 ```
